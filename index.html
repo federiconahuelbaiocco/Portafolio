@@ -4,7 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portafolio</title>
+    <title>Federico Baiocco | Desarrollador .NET &amp; C# | Portafolio</title>
+
+    <!-- Metadatos SEO -->
+    <meta name="description" content="Portafolio de Federico Nahuel Baiocco, desarrollador de software especializado en C#, .NET y SQL Server. Estudiante UTN con proyectos en desarrollo web y backend.">
+    <meta name="author" content="Federico Nahuel Baiocco">
+    <meta name="keywords" content="Federico Baiocco, Desarrollador .NET, C#, C++, SQL Server, ASP.NET, Backend, Frontend, UTN, Portafolio">
+    <meta name="theme-color" content="#181818">
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://federiconahuelbaiocco.github.io/Portafolio/">
+    <meta property="og:title" content="Federico Baiocco | Desarrollador .NET &amp; C#">
+    <meta property="og:description" content="Desarrollador con foco en C#, backend y ecosistema .NET. Conoce mis proyectos y experiencia.">
+    <meta property="og:image" content="https://federiconahuelbaiocco.github.io/Portafolio/img/foto-perfil1.jpeg">
+    <meta property="og:locale" content="es_AR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Federico Baiocco | Desarrollador .NET &amp; C#">
+    <meta name="twitter:description" content="Desarrollador con foco en C#, backend y ecosistema .NET. Conoce mis proyectos y experiencia.">
+    <meta name="twitter:image" content="https://federiconahuelbaiocco.github.io/Portafolio/img/foto-perfil1.jpeg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+    <!-- Estilos y Fuentes -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +48,7 @@
             <nav style="flex: 1; display: flex; align-items: center; justify-content: flex-start;">
                 <ul id="nav-list" class="nav-list">
                     <li><a href="#presentacion">Presentación</a></li>
+                    <li><a href="#informacion">Sobre mí</a></li>
                     <li><a href="#conocimientos">Aptitudes</a></li>
                     <li><a href="#proyectos">Proyectos</a></li>
                     <li><a href="#contacto">Contacto</a></li>
@@ -38,12 +64,18 @@
     <main class="fade-in">
         <section id="presentacion" class="fade-in">
             <div class="hero-text">
+                <div class="status-badge-container">
+                    <span class="status-badge">
+                        <span class="status-dot"></span>
+                        Disponible para nuevas oportunidades
+                    </span>
+                </div>
                 <h1 id="bienvenida-animada" style="text-align: inherit; margin-bottom: 0.5rem;"><span
                         id="bienvenida-animada-texto"></span><span class="cursor-blink">|</span></h1>
                 <p class="hero-subtitle">Desarrollador .NET | C# | Full Stack</p>
                 <div class="hero-buttons">
                     <a href="#proyectos" class="btn-portfolio btn-primary-portfolio">Ver Proyectos</a>
-                    <a href="cv/CV.Baiocco2026N.pdf" download id="btn-download-cv"
+                    <a href="cv/CV.Baiocco2026N.pdf" download="CV_Federico_Baiocco.pdf" id="btn-download-cv"
                         class="btn-portfolio btn-outline-portfolio">Descargar
                         CV</a>
                 </div>
@@ -53,17 +85,53 @@
         <section id="informacion" class="fade-in">
             <h2 class="display-6 fw-semibold mb-4 text-center">Sobre mí</h2>
 
-            <p class="lead mb-2">
-                Hola, soy Federico Baiocco. Bienvenido a mi portafolio.
+            <p class="lead mb-3">
+                Hola, soy <strong>Federico Baiocco</strong>. Bienvenido a mi portafolio.
             </p>
-            <p class="mb-5">
-                Hoy, cursando 3er año en la UTN Pacheco, descubrí que mi mayor diferencial es cómo funciona mi cabeza. Tengo TDAH, y lejos de ser un obstáculo, lo convertí en mi motor. Mi capacidad de hiperfoco me permite sumergirme en problemas técnicos complejos durante horas hasta encontrar la solución, algo que fue clave para desarrollar mi primer proyecto Full Stack: un Sistema de Gestión de Asistencia para Enfermería que une mi trabajo actual en el Hospital Udaondo con mi presente de estudiante  en .NET y C#.
-​                Lo que sumo a cualquier equipo:
-​                Enfoque en C# y el ecosistema .NET: Me apasiona el backend y la estructura de SQL Server, pero me muevo con soltura en el frontend con JavaScript y Bootstrap.
-                ​Resolución bajo presión: Mis años en salud me dieron un "temple" que no se enseña en los libros; no me bloqueo ante los errores de sistema o los deadlines.
-​                Me gusta entender el "porqué" de las cosas, ya sea analizando memoria en C++ o estructurando objetos en Java.
-                ​Busco mi primera oportunidad real en IT. No solo traigo código, traigo compromiso, la madurez de quien sabe lo que es trabajar en serio y una mente programada para no soltar un desafío hasta resolverlo.
+            <p class="mb-4">
+                Cursando actualmente el 3er año de la Tecnicatura Universitaria en Programación en la <strong>UTN Pacheco</strong>, descubrí que mi mayor diferencial es mi enfoque analítico y mi capacidad de concentración profunda. Disfruto sumergirme en problemas técnicos complejos durante horas hasta encontrar la solución más eficiente y robusta. Esta perseverancia y dedicación fueron clave para desarrollar mi primer proyecto Full Stack: un <em>Sistema de Gestión de Asistencia para Enfermería</em>, donde integré mi experiencia en el sector salud en el Hospital Udaondo con mi formación en .NET y C#.
             </p>
+
+            <h4 class="fw-semibold mt-4 mb-3 text-center text-md-start">Lo que sumo a cualquier equipo:</h4>
+
+            <div class="row g-3 mb-5">
+                <div class="col-md-6">
+                    <div class="strength-card">
+                        <div class="strength-icon" aria-hidden="true">💻</div>
+                        <div>
+                            <h5 class="strength-title">Ecosistema C# & .NET</h5>
+                            <p class="strength-desc mb-0">Me apasiona el desarrollo backend y el diseño de bases de datos con SQL Server, moviéndome con soltura en el frontend con JavaScript y Bootstrap.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="strength-card">
+                        <div class="strength-icon" aria-hidden="true">🛡️</div>
+                        <div>
+                            <h5 class="strength-title">Resolución bajo presión</h5>
+                            <p class="strength-desc mb-0">Mis años en salud me dieron un temple que no se enseña en los libros: mantengo la calma y el foco ante errores críticos de sistema o plazos exigentes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="strength-card">
+                        <div class="strength-icon" aria-hidden="true">🔍</div>
+                        <div>
+                            <h5 class="strength-title">Curiosidad y fundamentos</h5>
+                            <p class="strength-desc mb-0">Me entusiasma entender el "porqué" de las cosas, desde la gestión de memoria en C++ hasta la arquitectura y diseño orientado a objetos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="strength-card">
+                        <div class="strength-icon" aria-hidden="true">🚀</div>
+                        <div>
+                            <h5 class="strength-title">Compromiso y madurez</h5>
+                            <p class="strength-desc mb-0">Busco mi primera oportunidad formal en IT. Aporto código de calidad, la madurez de quien conoce el entorno laboral real y una mentalidad orientada a resultados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="row text-center text-md-start g-4">
 
@@ -162,38 +230,57 @@
         </section>
         <section id="proyectos" class="fade-in">
             <h2>Proyectos</h2>
+            <div class="project-filters" role="group" aria-label="Filtro de proyectos por tecnología">
+                <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                <button type="button" class="filter-btn" data-filter="dotnet">.NET / C#</button>
+                <button type="button" class="filter-btn" data-filter="cpp">C++</button>
+                <button type="button" class="filter-btn" data-filter="web">Web / JS</button>
+            </div>
             <div class="proyectos">
-                <div class="card card-destacado">
-                    <h3>Control de Asistencia Enfermeria</h3>
+                <div class="card card-destacado" data-category="dotnet">
+                    <h3>Control de Asistencia Enfermería</h3>
                     <img src="img/default-DEMO.png" alt="Control de asistencia" class="proyecto-img">
                     <p>
-                        Sistema web para supervisoras de enfermeria, pensado para uno o varios hospitales.
-                        Permite informar asistencia por turno y agregar observaciones del dia sobre el equipo.
+                        Sistema web para supervisoras de enfermería, pensado para uno o varios hospitales.
+                        Permite informar asistencia por turno y agregar observaciones del día sobre el equipo.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">ASP.NET</span>
+                        <span class="badge-tech">C#</span>
+                        <span class="badge-tech">SQL Server</span>
+                        <span class="badge-tech">JavaScript</span>
+                        <span class="badge-tech">Bootstrap</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
                     <span class="repo-privado" title="Repositorio privado">Repo privado</span>
                     <div class="proyecto-links">
                         <span class="proyecto-link-icon" aria-hidden="true">
                             <img src="img/icon-prod.svg" alt="">
                         </span>
-                        <a href="https://controldeasistencia.somee.com/Login.aspx" target="_blank" rel="noopener"
+                        <a href="https://controldeasistencia.somee.com/Login.aspx" target="_blank" rel="noopener noreferrer"
                             class="proyecto-link-button" title="Ir al sitio web">Ir al sitio web</a>
                     </div>
                 </div>
-                <div class="card">
+                <div class="card" data-category="dotnet">
                     <h3>MediFlow - Gestión Clínica</h3>
                     <img src="https://img.icons8.com/color/96/health-book.png" alt="Gestión Clínica"
                         class="proyecto-img">
                     <p>
                         Plataforma de gestión adaptable para profesionales de la salud, centrada en la administración de
                         turnos, pacientes y su historial clínico.
-                        Desarrollada con C# (.NET), ASP.NET, SQL Server, CSS y JavaScript.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">C#</span>
+                        <span class="badge-tech">ASP.NET</span>
+                        <span class="badge-tech">SQL Server</span>
+                        <span class="badge-tech">JavaScript</span>
+                        <span class="badge-tech">CSS3</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
-                    <a href="https://github.com/federiconahuelbaiocco/TPCuatrimestral-equipo-23A.git"
-                        target="_blank">Ver en GitHub</a>
+                    <a href="https://github.com/federiconahuelbaiocco/TPCuatrimestral-equipo-23A"
+                        target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
                 </div>
-                <div class="card">
+                <div class="card" data-category="dotnet">
                     <h3>API para Gestión de Productos</h3>
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg"
                         alt="Postman" class="proyecto-img">
@@ -201,12 +288,18 @@
                         API REST para la gestión de un catálogo de productos. Implementa endpoints para ABM, listado y
                         búsqueda con validaciones y manejo de errores.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">ASP.NET Web API</span>
+                        <span class="badge-tech">C#</span>
+                        <span class="badge-tech">RESTful</span>
+                        <span class="badge-tech">Postman</span>
+                        <span class="badge-tech">SQL Server</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
-                    <a href="https://github.com/federiconahuelbaiocco/tp-api-equipo-23A" target="_blank">Ver en
-                        GitHub</a>
+                    <a href="https://github.com/federiconahuelbaiocco/tp-api-equipo-23A" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
                 </div>
 
-                <div class="card">
+                <div class="card" data-category="dotnet">
                     <h3>Gestor de Vouchers Promocionales</h3>
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg"
                         alt="ASP.NET / .NET" class="proyecto-img">
@@ -214,11 +307,16 @@
                         Aplicación web que valida códigos de voucher contra una base de datos y registra clientes para
                         sorteos, siguiendo una arquitectura en capas con ASP.NET.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">ASP.NET</span>
+                        <span class="badge-tech">C#</span>
+                        <span class="badge-tech">Arquitectura en Capas</span>
+                        <span class="badge-tech">SQL Server</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
-                    <a href="https://github.com/federiconahuelbaiocco/tp-web-equipo-23A" target="_blank">Ver en
-                        GitHub</a>
+                    <a href="https://github.com/federiconahuelbaiocco/tp-web-equipo-23A" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
                 </div>
-                <div class="card">
+                <div class="card" data-category="cpp">
                     <h3>Juego Survivor</h3>
                     <img src="https://img.icons8.com/color/96/controller.png" alt="Videojuego SFML"
                         class="proyecto-img">
@@ -227,11 +325,16 @@
                         Controla un robot que debe sobrevivir a oleadas de alienígenas, combinando acción, estrategia y
                         trabajo en equipo.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">C++</span>
+                        <span class="badge-tech">SFML</span>
+                        <span class="badge-tech">POO</span>
+                        <span class="badge-tech">Game Dev</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
-                    <a href="https://github.com/federiconahuelbaiocco/No-te-mueras-Survivor" target="_blank">Ver en
-                        GitHub</a>
+                    <a href="https://github.com/federiconahuelbaiocco/No-te-mueras-Survivor" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
                 </div>
-                <div class="card">
+                <div class="card" data-category="cpp">
                     <h3>Sistema de Gestión</h3>
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
                         alt="Sistema de Gestión" class="proyecto-img">
@@ -240,10 +343,16 @@
                         archivos binarios para el manejo de datos. Proyecto colaborativo enfocado en la organización y
                         administración de inventario y ventas.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">C++</span>
+                        <span class="badge-tech">Archivos Binarios</span>
+                        <span class="badge-tech">Algoritmos</span>
+                        <span class="badge-tech">CLI / Consola</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
-                    <a href="https://github.com/federiconahuelbaiocco/sistemaGestion" target="_blank">Ver en GitHub</a>
+                    <a href="https://github.com/federiconahuelbaiocco/sistemaGestion" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
                 </div>
-                <div class="card">
+                <div class="card" data-category="web">
                     <h3>OpenWeatherMap</h3>
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
                         alt="JavaScript" class="proyecto-img">
@@ -252,11 +361,16 @@
                         información meteorológica en tiempo real. Ideal para practicar integración de APIs y desarrollo
                         web interactivo.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">JavaScript</span>
+                        <span class="badge-tech">Fetch API</span>
+                        <span class="badge-tech">Async / Await</span>
+                        <span class="badge-tech">CSS3</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
-                    <a href="https://github.com/federiconahuelbaiocco/proyecto-OpenWeatherMap" target="_blank">Ver en
-                        GitHub</a>
+                    <a href="https://github.com/federiconahuelbaiocco/proyecto-OpenWeatherMap" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
                 </div>
-                <div class="card">
+                <div class="card" data-category="dotnet">
                     <h3>Gestión de Artículos de Catálogo</h3>
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
                         alt="Gestión de Artículos" class="proyecto-img">
@@ -265,9 +379,14 @@
                         un comercio. Permite agregar, modificar y eliminar productos, con integración a base de datos
                         SQL para un manejo eficiente y visual de la información.
                     </p>
+                    <div class="proyecto-techs">
+                        <span class="badge-tech">C#</span>
+                        <span class="badge-tech">WinForms</span>
+                        <span class="badge-tech">.NET</span>
+                        <span class="badge-tech">SQL Server</span>
+                    </div>
                     <div style="flex:1 1 auto;"></div>
-                    <a href="https://github.com/federiconahuelbaiocco/TPWinForm_Equipo22A" target="_blank">Ver en
-                        GitHub</a>
+                    <a href="https://github.com/federiconahuelbaiocco/TPWinForm_Equipo22A" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
                 </div>
             </div>
         </section>
@@ -278,12 +397,12 @@
                 <strong>¡Hablemos!</strong> Estoy disponible para nuevas oportunidades y desafíos.
             </p>
             <div style="display: flex; justify-content: center; gap: 30px; margin: 20px 0; flex-wrap: wrap;">
-                <a href="https://www.linkedin.com/in/federico-nahuel-baiocco" target="_blank" rel="noopener"
+                <a href="https://www.linkedin.com/in/federico-nahuel-baiocco" target="_blank" rel="noopener noreferrer"
                     title="LinkedIn">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg"
                         alt="LinkedIn" class="redes-icono">
                 </a>
-                <a href="https://github.com/federiconahuelbaiocco" target="_blank" rel="noopener" title="GitHub">
+                <a href="https://github.com/federiconahuelbaiocco" target="_blank" rel="noopener noreferrer" title="GitHub">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
                         alt="GitHub" class="redes-icono">
                 </a>
@@ -291,10 +410,23 @@
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Gmail"
                         class="redes-icono">
                 </a>
-                <a href="https://wa.me/541131722027" target="_blank" rel="noopener" title="WhatsApp">
+                <a href="https://wa.me/541131722027" target="_blank" rel="noopener noreferrer" title="WhatsApp">
                     <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp"
                         class="redes-icono">
                 </a>
+            </div>
+        
+            <div class="copy-email-wrapper">
+                <div class="copy-email-box">
+                    <span class="copy-email-address">federicobaiocco.nahuel@gmail.com</span>
+                    <button id="btn-copy-email" class="btn-copy-email" type="button" aria-label="Copiar correo" title="Copiar correo electrónico">
+                        <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                            <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                        </svg>
+                        <span id="copy-email-text">Copiar</span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -321,7 +453,7 @@
 
     <div id="stats-panel" class="stats-panel" aria-hidden="true">
         <div class="stats-panel__header">
-            <span>Estadisticas</span>
+            <span>Estadísticas</span>
             <button id="stats-close" type="button" aria-label="Cerrar panel">X</button>
         </div>
         <div class="stats-panel__body">
@@ -338,7 +470,7 @@
     </div>
 
     <footer>
-        <p>&copy; 2025 Federico Nahuel Baiocco</p>
+        <p>&copy; 2026 Federico Nahuel Baiocco</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>

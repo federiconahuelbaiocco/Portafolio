@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const headerHeight = header ? header.getBoundingClientRect().height : 0;
                 const targetY = Math.round(target.getBoundingClientRect().top + window.pageYOffset - (headerHeight + 8));
 
-                if (header) header.classList.remove('header-oculto');
+                // header stays always visible
                 smoothScrollTo(targetY, 900);
             });
         });
@@ -109,23 +109,13 @@ document.addEventListener('DOMContentLoaded', function () {
     let ticking = false;
     function onScroll() {
         const currentY = window.scrollY;
-        const bajando = currentY > prevY;
-        prevY = currentY;
 
-        const menuAbierto = document.body.classList.contains('menu-abierto');
-        if (!header) return;
-        if (!menuAbierto) {
-            if (bajando && currentY > 10) {
-                header.classList.add('header-oculto');
+        if (header) {
+            if (currentY > 0) {
+                header.classList.add('header-shadow');
             } else {
-                header.classList.remove('header-oculto');
+                header.classList.remove('header-shadow');
             }
-        }
-
-        if (currentY > 0) {
-            header.classList.add('header-shadow');
-        } else {
-            header.classList.remove('header-shadow');
         }
         ticking = false;
     }
@@ -365,4 +355,74 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+});
+
+// -----------------------------------------------------------------------------
+// Filtro Interactivo de Proyectos
+// -----------------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function () {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('#proyectos .proyectos > .card');
+
+    if (!filterBtns.length || !projectCards.length) return;
+
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const filter = this.getAttribute('data-filter');
+
+            filterBtns.forEach(function (b) {
+                b.classList.remove('active');
+            });
+            this.classList.add('active');
+
+            projectCards.forEach(function (card) {
+                const category = card.getAttribute('data-category');
+                if (filter === 'all' || category === filter) {
+                    card.classList.remove('card-filtered-out');
+                    card.style.animation = 'none';
+                    // Trigger reflow for re-animation
+                    void card.offsetWidth;
+                    card.style.animation = 'fadeInMove 0.4s ease-out forwards';
+                } else {
+                    card.classList.add('card-filtered-out');
+                }
+            });
+        });
+    });
+});
+
+// -----------------------------------------------------------------------------
+// Botón "Copiar Email" al portapapeles
+// -----------------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function () {
+    const copyBtn = document.getElementById('btn-copy-email');
+    const copyText = document.getElementById('copy-email-text');
+    const emailToCopy = 'federicobaiocco.nahuel@gmail.com';
+
+    if (!copyBtn || !copyText) return;
+
+    copyBtn.addEventListener('click', async function () {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(emailToCopy);
+            } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = emailToCopy;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+            copyBtn.classList.add('copied');
+            copyText.textContent = '¡Copiado!';
+            setTimeout(function () {
+                copyBtn.classList.remove('copied');
+                copyText.textContent = 'Copiar';
+            }, 2500);
+        } catch (err) {
+            console.error('Error al copiar correo: ', err);
+        }
+    });
 });
