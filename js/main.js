@@ -62,16 +62,24 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
     const bienvenidaTexto = document.getElementById('bienvenida-animada-texto');
     if (bienvenidaTexto) {
-        const texto = '¡Bienvenido a mi portafolio!';
-        let i = 0;
-        function escribir() {
-            if (i <= texto.length) {
-                bienvenidaTexto.textContent = texto.slice(0, i);
-                i++;
-                setTimeout(escribir, 70);
+        let typeTimer = null;
+        function escribir(texto) {
+            if (typeTimer) clearTimeout(typeTimer);
+            bienvenidaTexto.textContent = '';
+            let i = 0;
+            function step() {
+                if (i <= texto.length) {
+                    bienvenidaTexto.textContent = texto.slice(0, i);
+                    i++;
+                    typeTimer = setTimeout(step, 60);
+                }
             }
+            step();
         }
-        escribir();
+        window.typewriterUpdate = escribir;
+        const currentLang = localStorage.getItem('portfolio_lang_v1') || 'es';
+        const initialText = (currentLang === 'en') ? 'Welcome to my portfolio!' : '¡Bienvenido a mi portafolio!';
+        escribir(initialText);
     }
 });
 
@@ -376,8 +384,9 @@ document.addEventListener('DOMContentLoaded', function () {
             this.classList.add('active');
 
             projectCards.forEach(function (card) {
-                const category = card.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
+                const category = card.getAttribute('data-category') || '';
+                const categories = category.split(/\s+/);
+                if (filter === 'all' || categories.includes(filter) || (filter === 'saas' && (categories.includes('saas') || categories.includes('web')))) {
                     card.classList.remove('card-filtered-out');
                     card.style.animation = 'none';
                     // Trigger reflow for re-animation
