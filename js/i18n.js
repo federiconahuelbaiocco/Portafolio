@@ -175,8 +175,7 @@ const LANG_STORAGE_KEY = 'portfolio_lang_v1';
 function getPreferredLanguage() {
     const saved = localStorage.getItem(LANG_STORAGE_KEY);
     if (saved === 'en' || saved === 'es') return saved;
-    const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    return browserLang.startsWith('en') ? 'en' : 'es';
+    return 'en';
 }
 
 function setLanguage(lang) {
@@ -204,6 +203,14 @@ function setLanguage(lang) {
             el.innerHTML = t[key];
         }
     });
+
+    // Update CV download link based on active language
+    const cvBtn = document.getElementById('btn-download-cv');
+    if (cvBtn) {
+        const cvFile = lang === 'en' ? 'CV_Federico_Baiocco_EN.pdf' : 'CV_Federico_Baiocco_ES.pdf';
+        cvBtn.setAttribute('href', `cv/${cvFile}`);
+        cvBtn.setAttribute('download', cvFile);
+    }
 
     // Update Language toggle button indicator
     const indicator = document.getElementById('lang-indicator');
