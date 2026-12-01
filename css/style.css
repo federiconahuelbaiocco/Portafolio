@@ -1312,3 +1312,332 @@ body.dark-mode .btn-lang:hover {
         font-size: 0.8rem;
     }
 }
+
+/* ==========================================================
+   MEJORAS VISUALES Y ANIMACIONES SAAS (v2)
+   ========================================================== */
+
+/* 1. Fondo Atmosférico "Arquitectura SaaS" en el Hero */
+#presentacion {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    isolation: isolate;
+}
+
+#presentacion::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(13, 110, 253, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 40%, transparent 100%);
+}
+
+body.dark-mode #presentacion::before {
+    background-image: radial-gradient(rgba(147, 197, 253, 0.18) 1px, transparent 1px);
+}
+
+#presentacion::after {
+    content: '';
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    top: -120px;
+    right: -80px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 110, 253, 0.18) 0%, rgba(99, 102, 241, 0.1) 45%, transparent 72%);
+    filter: blur(42px);
+    animation: auroraFloat 10s ease-in-out infinite alternate;
+}
+
+body.dark-mode #presentacion::after {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.24) 0%, rgba(139, 92, 246, 0.14) 45%, transparent 72%);
+}
+
+@keyframes auroraFloat {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.75;
+    }
+    50% {
+        transform: translate(-35px, 25px) scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(15px, -15px) scale(0.95);
+        opacity: 0.85;
+    }
+}
+
+#presentacion .hero-text,
+#presentacion .avatar-ring-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+/* 2. Hero más vivo: Avatar con aro animado + Flotación suave */
+.avatar-ring-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: avatarFloat 5.5s ease-in-out infinite;
+}
+
+.avatar-ring-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #0d6efd,
+        #6366f1,
+        #38bdf8,
+        rgba(13, 110, 253, 0.15),
+        #0d6efd
+    );
+    animation: ringSpin 6s linear infinite;
+    z-index: 0;
+}
+
+.avatar-ring-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 110, 253, 0.28) 0%, transparent 70%);
+    filter: blur(12px);
+    z-index: -1;
+    opacity: 0.75;
+}
+
+body.dark-mode .avatar-ring-wrap::after {
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.35) 0%, transparent 70%);
+}
+
+.avatar-ring-wrap .foto-perfil {
+    position: relative;
+    z-index: 1;
+    margin: 0 !important;
+    border: 3px solid #ffffff;
+}
+
+body.dark-mode .avatar-ring-wrap .foto-perfil {
+    border-color: #171922;
+}
+
+@keyframes ringSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes avatarFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Botón Principal con efecto Shimmer */
+.btn-portfolio {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s ease,
+                background-color 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.btn-portfolio:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.btn-primary-portfolio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.btn-primary-portfolio:hover::before {
+    left: 150%;
+}
+
+/* 3. Efecto Spotlight (luz que sigue el mouse) + Tilt 3D suave */
+.card,
+.strength-card,
+.tech-card {
+    position: relative;
+    overflow: hidden;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    will-change: transform;
+}
+
+.card::before,
+.strength-card::before,
+.tech-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        340px circle at var(--mouse-x) var(--mouse-y),
+        rgba(13, 110, 253, 0.11),
+        transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.dark-mode .card::before,
+body.dark-mode .strength-card::before,
+body.dark-mode .tech-card::before {
+    background: radial-gradient(
+        340px circle at var(--mouse-x) var(--mouse-y),
+        rgba(96, 165, 250, 0.16),
+        transparent 62%
+    );
+}
+
+.card:hover::before,
+.strength-card:hover::before,
+.tech-card:hover::before {
+    opacity: 1;
+}
+
+.card > *,
+.strength-card > *,
+.tech-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 4. Borde Luminoso Animado (Border Beam) en Logistra BuildTech */
+@property --beam-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.card-flagship {
+    position: relative;
+    border: 2px solid transparent !important;
+    background:
+        linear-gradient(160deg, #fff5de 0%, #ffe6ba 100%) padding-box,
+        conic-gradient(
+            from var(--beam-angle),
+            rgba(245, 158, 11, 0.25) 0deg,
+            rgba(245, 158, 11, 0.25) 260deg,
+            #f59e0b 305deg,
+            #0d6efd 335deg,
+            rgba(245, 158, 11, 0.25) 360deg
+        ) border-box !important;
+    animation: borderBeamSpin 5.5s linear infinite;
+}
+
+body.dark-mode .card-flagship {
+    background:
+        linear-gradient(160deg, #25211b 0%, #33291b 100%) padding-box,
+        conic-gradient(
+            from var(--beam-angle),
+            rgba(251, 191, 36, 0.22) 0deg,
+            rgba(251, 191, 36, 0.22) 255deg,
+            #fbbf24 300deg,
+            #38bdf8 332deg,
+            rgba(251, 191, 36, 0.22) 360deg
+        ) border-box !important;
+}
+
+@keyframes borderBeamSpin {
+    to {
+        --beam-angle: 360deg;
+    }
+}
+
+/* 5. Scroll Reveal Progresivo Real */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 6. Skills con Resplandor + Filtros de Proyectos Animados */
+.tech-card img.tech {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.3s ease;
+}
+
+.tech-card:hover img.tech {
+    transform: scale(1.12) translateY(-2px);
+    filter: drop-shadow(0 6px 14px rgba(13, 110, 253, 0.32));
+}
+
+body.dark-mode .tech-card:hover img.tech {
+    filter: drop-shadow(0 6px 16px rgba(96, 165, 250, 0.45));
+}
+
+@keyframes cardFilterIn {
+    0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card.card-filter-in {
+    animation: cardFilterIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respetar preferencia de movimiento reducido (Accesibilidad) */
+@media (prefers-reduced-motion: reduce) {
+    #presentacion::after,
+    .avatar-ring-wrap,
+    .avatar-ring-wrap::before,
+    .card-flagship,
+    .status-dot::after {
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

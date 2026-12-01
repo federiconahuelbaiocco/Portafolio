@@ -383,16 +383,20 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             this.classList.add('active');
 
+            let visibleIdx = 0;
             projectCards.forEach(function (card) {
                 const category = card.getAttribute('data-category') || '';
                 const categories = category.split(/\s+/);
                 if (filter === 'all' || categories.includes(filter) || (filter === 'saas' && (categories.includes('saas') || categories.includes('web')))) {
-                    card.classList.remove('card-filtered-out');
-                    card.style.animation = 'none';
-                    // Trigger reflow for re-animation
+                    card.classList.remove('card-filtered-out', 'card-filter-in', 'card-hidden');
+                    card.classList.add('card-visible');
+                    card.style.animationDelay = '';
                     void card.offsetWidth;
-                    card.style.animation = 'fadeInMove 0.4s ease-out forwards';
+                    card.style.animationDelay = Math.min(visibleIdx * 60, 360) + 'ms';
+                    card.classList.add('card-filter-in');
+                    visibleIdx++;
                 } else {
+                    card.classList.remove('card-filter-in');
                     card.classList.add('card-filtered-out');
                 }
             });
@@ -434,4 +438,78 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Error al copiar correo: ', err);
         }
     });
+});
+
+// -----------------------------------------------------------------------------
+// Efecto Spotlight (mouse) + Tilt 3D sutil en Tarjetas
+// -----------------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function () {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (prefersReduced || !isFinePointer) return;
+
+    const interactiveCards = document.querySelectorAll('.card, .strength-card, .tech-card');
+
+    interactiveCards.forEach(function (card) {
+        const isSmallCard = card.classList.contains('tech-card');
+        const maxTilt = isSmallCard ? 5 : 3;
+
+        card.addEventListener('mousemove', function (e) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            card.style.setProperty('--mouse-x', x + 'px');
+            card.style.setProperty('--mouse-y', y + 'px');
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -maxTilt;
+            const rotateY = ((x - centerX) / centerX) * maxTilt;
+            const lift = isSmallCard ? -6 : -5;
+
+            card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(${lift}px)`;
+        });
+
+        card.addEventListener('mouseleave', function () {
+            card.style.transform = '';
+        });
+    });
+});
+
+// -----------------------------------------------------------------------------
+// Scroll Reveal Progresivo por Sección y Elemento
+// -----------------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function () {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+    const revealSections = document.querySelectorAll('#informacion, #conocimientos, #proyectos, #contacto');
+    const revealItems = document.querySelectorAll('.strength-card, .tech-badges, .copy-email-wrapper');
+
+    revealSections.forEach(function (sec) {
+        sec.classList.remove('fade-in');
+        sec.classList.add('reveal');
+    });
+
+    revealItems.forEach(function (item, idx) {
+        item.classList.add('reveal');
+        item.style.transitionDelay = ((idx % 4) * 70) + 'ms';
+    });
+
+    const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealSections.forEach(function (sec) { revealObserver.observe(sec); });
+    revealItems.forEach(function (item) { revealObserver.observe(item); });
 });
