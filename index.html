@@ -238,6 +238,41 @@
                     <span>SQL Server</span>
                 </div>
                 <div class="card tech-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+                        alt="Next.js" class="tech tech-invert-dark">
+                    <span>Next.js</span>
+                </div>
+                <div class="card tech-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
+                        class="tech">
+                    <span>React</span>
+                </div>
+                <div class="card tech-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+                        alt="TypeScript" class="tech">
+                    <span>TypeScript</span>
+                </div>
+                <div class="card tech-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
+                        alt="Tailwind CSS" class="tech">
+                    <span>Tailwind CSS</span>
+                </div>
+                <div class="card tech-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+                        alt="PostgreSQL" class="tech">
+                    <span>PostgreSQL</span>
+                </div>
+                <div class="card tech-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg"
+                        alt="Prisma ORM" class="tech tech-invert-dark">
+                    <span>Prisma ORM</span>
+                </div>
+                <div class="card tech-card">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitest/vitest-original.svg"
+                        alt="Vitest" class="tech">
+                    <span>Vitest</span>
+                </div>
+                <div class="card tech-card">
                     <img src="img/gemini-ai.svg" alt="Inteligencia Artificial" class="tech" style="padding: 10px; object-fit: contain;">
                     <span>IA</span>
                 </div>
@@ -282,17 +317,25 @@
                     </div>
                 </div>
 
-                <div class="card card-destacado" data-category="dotnet">
-                    <span class="project-type-pill" data-i18n="p2_pill">Web App · UX de Campo</span>
-                    <h3 data-i18n="p2_title">Control de Asistencia Enfermería</h3>
-                    <img src="img/default-DEMO.png" alt="Control de asistencia" class="proyecto-img">
-                    <p data-i18n="p2_desc">Solución web diseñada con enfoque mobile-first para supervisoras de enfermería en entornos hospitalarios de alta demanda (alta fricción). Traduce dinámicas asistenciales complejas en reglas de negocio estrictas: validación atómica de ausencias, prevención de solapamiento de turnos (edge cases) y reporte diario en tiempo real.</p>
+                <div class="card card-destacado" data-category="web saas">
+                    <span class="project-type-pill" data-i18n="p2_pill">PWA Hospitalaria · UX de Campo</span>
+                    <h3 data-i18n="p2_title">Control de Asistencia Enfermería (SADOFE)</h3>
+                    <a href="https://control-asistencia-enfermeria.vercel.app/" target="_blank" rel="noopener noreferrer" title="Ir a Control de Asistencia Enfermería">
+                        <img src="img/default-DEMO.png" alt="Control de asistencia" class="proyecto-img">
+                    </a>
+                    <p data-i18n="p2_desc">PWA hospitalaria mobile-first diseñada para la supervisión de enfermería del Hospital Bonorino Udaondo. Gestiona dotación diaria, pase de asistencia de guardia, censo de camas, infectología, documentación institucional cifrada en Cloudflare R2 y emisión oficial de reportes A4 en PDF con firma y sello digital, blindada con validaciones atómicas y seguridad JWT.</p>
                     <div class="proyecto-techs">
-                        <span class="badge-tech">ASP.NET</span>
-                        <span class="badge-tech">C#</span>
-                        <span class="badge-tech">SQL Server</span>
-                        <span class="badge-tech">JavaScript</span>
-                        <span class="badge-tech">Bootstrap</span>
+                        <span class="badge-tech">Next.js 16</span>
+                        <span class="badge-tech">React 19</span>
+                        <span class="badge-tech">TypeScript</span>
+                        <span class="badge-tech">PostgreSQL (Neon)</span>
+                        <span class="badge-tech">Prisma ORM</span>
+                        <span class="badge-tech">Tailwind v4</span>
+                        <span class="badge-tech">PWA</span>
+                        <span class="badge-tech">React-PDF</span>
+                        <span class="badge-tech">Cloudflare R2</span>
+                        <span class="badge-tech">JWT Auth</span>
+                        <span class="badge-tech">Vitest</span>
                     </div>
                     <div style="flex:1 1 auto;"></div>
                     <span class="repo-privado" title="Repositorio privado" data-i18n="repo_private">Repo privado</span>
@@ -300,7 +343,7 @@
                         <span class="proyecto-link-icon" aria-hidden="true">
                             <img src="img/icon-prod.svg" alt="">
                         </span>
-                        <a href="https://controldeasistencia.somee.com/Login.aspx" target="_blank" rel="noopener noreferrer"
+                        <a href="https://control-asistencia-enfermeria.vercel.app/" target="_blank" rel="noopener noreferrer"
                             class="proyecto-link-button" title="Ir al sitio web" data-i18n="p2_btn">Ir al sitio web</a>
                     </div>
                 </div>
@@ -500,6 +543,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
+    <script type="module" src="js/motion-effects.js"></script>
 </body>
 
 

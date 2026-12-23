@@ -1610,6 +1610,52 @@ body.dark-mode .tech-card:hover img.tech {
     filter: drop-shadow(0 6px 16px rgba(96, 165, 250, 0.45));
 }
 
+body.dark-mode .tech-card img.tech-invert-dark {
+    background: transparent !important;
+    filter: invert(1) brightness(1.1);
+}
+
+body.dark-mode .tech-card:hover img.tech-invert-dark {
+    background: transparent !important;
+    filter: invert(1) brightness(1.15) drop-shadow(0 6px 16px rgba(96, 165, 250, 0.45));
+}
+
+/* ==========================================================
+   Motion (JS) — Sliding Pill en Filtros de Proyectos
+   ========================================================== */
+.project-filters.has-sliding-pill {
+    position: relative;
+}
+
+.project-filters.has-sliding-pill .filter-btn {
+    position: relative;
+    z-index: 1;
+}
+
+.project-filters.has-sliding-pill .filter-btn.active {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: #ffffff;
+}
+
+.filter-pill-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0d6efd 0%, #2563eb 100%);
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.35);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    will-change: transform, width, height;
+}
+
+body.dark-mode .filter-pill-bg {
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+}
+
 @keyframes cardFilterIn {
     0% {
         opacity: 0;
