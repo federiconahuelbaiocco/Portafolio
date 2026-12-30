@@ -1,7 +1,8 @@
 import type { NextConfig } from 'next';
 
 const isProd = process.env.NODE_ENV === 'production';
-const basePath = isProd ? '/Portafolio' : '';
+const isVercel = Boolean(process.env.VERCEL);
+const basePath = isProd && !isVercel ? '/Portafolio' : '';
 
 const nextConfig: NextConfig = {
   output: 'export',
