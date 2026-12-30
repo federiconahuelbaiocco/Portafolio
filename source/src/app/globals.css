@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderBeamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes meteor {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-520px);
+    opacity: 0;
+  }
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes auroraPulse {
+  0% {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-48%, 18px) scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-52%, -10px) scale(0.96);
+    opacity: 0.65;
+  }
+}
+
+@keyframes ringOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes statusPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.animate-border-beam {
+  animation: borderBeamSpin 5.5s linear infinite;
+}
+
+.animate-meteor {
+  animation: meteor linear infinite;
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 34s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+.animate-shimmer-text {
+  background-size: 200% auto;
+  animation: shimmerText 6s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: auroraPulse 11s ease-in-out infinite alternate;
+}
+
+.animate-ring-orbit {
+  animation: ringOrbit 6.5s linear infinite;
+}
+
+.animate-status-ping {
+  animation: statusPing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 35%, transparent 100%);
+}
+
+.dark .hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+.border-beam-amber {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(160deg, #fff8eb 0%, #ffedd5 100%) padding-box,
+    conic-gradient(
+      from var(--beam-angle),
+      rgba(245, 158, 11, 0.22) 0deg,
+      rgba(245, 158, 11, 0.22) 250deg,
+      #f59e0b 300deg,
+      #0ea5e9 336deg,
+      rgba(245, 158, 11, 0.22) 360deg
+    ) border-box;
+}
+
+.dark .border-beam-amber {
+  background:
+    linear-gradient(160deg, #16130d 0%, #1f1911 100%) padding-box,
+    conic-gradient(
+      from var(--beam-angle),
+      rgba(251, 191, 36, 0.18) 0deg,
+      rgba(251, 191, 36, 0.18) 250deg,
+      #fbbf24 298deg,
+      #38bdf8 332deg,
+      rgba(251, 191, 36, 0.18) 360deg
+    ) border-box;
+}
+
+.border-beam-blue {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(160deg, #f0f7ff 0%, #e0eeff 100%) padding-box,
+    conic-gradient(
+      from var(--beam-angle),
+      rgba(59, 130, 246, 0.22) 0deg,
+      rgba(59, 130, 246, 0.22) 250deg,
+      #3b82f6 300deg,
+      #22d3ee 336deg,
+      rgba(59, 130, 246, 0.22) 360deg
+    ) border-box;
+}
+
+.dark .border-beam-blue {
+  background:
+    linear-gradient(160deg, #0d1321 0%, #111b2e 100%) padding-box,
+    conic-gradient(
+      from var(--beam-angle),
+      rgba(59, 130, 246, 0.18) 0deg,
+      rgba(59, 130, 246, 0.18) 250deg,
+      #60a5fa 298deg,
+      #22d3ee 332deg,
+      rgba(59, 130, 246, 0.18) 360deg
+    ) border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-border-beam,
+  .animate-meteor,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-shimmer-text,
+  .animate-aurora,
+  .animate-ring-orbit,
+  .animate-status-ping {
+    animation: none !important;
+  }
+}
